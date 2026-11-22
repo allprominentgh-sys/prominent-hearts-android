@@ -1,16 +1,24 @@
 
 import { NextRequest, NextResponse } from "next/server";
 import { getAuth } from "firebase-admin/auth";
-import { getApps, initializeApp } from "firebase-admin/app";
+import { cert, getApps, initializeApp } from "firebase-admin/app";
 import { prisma } from "@/lib/prisma";
 
 export const runtime = "nodejs";
 
 function adminAuth() {
+  const projectId = process.env.FIREBASE_PROJECT_ID;
+  const clientEmail = process.env.FIREBASE_CLIENT_EMAIL;
+  const privateKey = process.env.FIREBASE_PRIVATE_KEY?.replace(/\\n/g, "\n");
+
+  if (!projectId || !clientEmail || !privateKey) {
+    throw new Error("FIREBASE_ADMIN_CREDENTIALS_MISSING");
+  }
+
   const app =
     getApps()[0] ??
     initializeApp({
-      projectId: "ph-match",
+      credential: cert({ projectId, clientEmail, privateKey }),
     });
 
   return getAuth(app);
@@ -18,9 +26,7 @@ function adminAuth() {
 
 async function verifyUser(request: NextRequest) {
   const header = request.headers.get("authorization") || "";
-  const token = header.startsWith("Bearer ")
-    ? header.slice(7)
-    : "";
+  const token = header.startsWith("Bearer ") ? header.slice(7) : "";
 
   if (!token) throw new Error("UNAUTHORIZED");
 
@@ -33,9 +39,29 @@ async function verifyUser(request: NextRequest) {
 }
 
 function clean(value: unknown, max: number) {
-  return typeof value === "string"
-    ? value.trim().slice(0, max)
-    : "";
+  return typeof value === "string" ? value.trim().slice(0, max) : "";
+}
+
+function handleAuthError(error: unknown) {
+  if (error instanceof Error && error.message === "UNAUTHORIZED") {
+    return NextResponse.json(
+      { error: "Sign-in required." },
+      { status: 401 }
+    );
+  }
+
+  if (
+    error instanceof Error &&
+    error.message === "FIREBASE_ADMIN_CREDENTIALS_MISSING"
+  ) {
+    console.error("Firebase Admin environment variables are missing.");
+    return NextResponse.json(
+      { error: "Server authentication is not configured yet." },
+      { status: 503 }
+    );
+  }
+
+  return null;
 }
 
 export async function GET(request: NextRequest) {
@@ -66,15 +92,10 @@ export async function GET(request: NextRequest) {
       },
     });
   } catch (error) {
-    if (error instanceof Error && error.message === "UNAUTHORIZED") {
-      return NextResponse.json(
-        { error: "Sign-in required." },
-        { status: 401 }
-      );
-    }
+    const response = handleAuthError(error);
+    if (response) return response;
 
     console.error("Profile GET error:", error);
-
     return NextResponse.json(
       { error: "Unable to load profile." },
       { status: 500 }
@@ -102,10 +123,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    if (
-      username &&
-      !/^[a-zA-Z0-9_]{3,30}$/.test(username)
-    ) {
+    if (username && !/^[a-zA-Z0-9_]{3,30}$/.test(username)) {
       return NextResponse.json(
         { error: "Invalid username." },
         { status: 400 }
@@ -165,12 +183,8 @@ export async function POST(request: NextRequest) {
       },
     });
   } catch (error) {
-    if (error instanceof Error && error.message === "UNAUTHORIZED") {
-      return NextResponse.json(
-        { error: "Sign-in required." },
-        { status: 401 }
-      );
-    }
+    const response = handleAuthError(error);
+    if (response) return response;
 
     if (
       typeof error === "object" &&
@@ -185,7 +199,6 @@ export async function POST(request: NextRequest) {
     }
 
     console.error("Profile POST error:", error);
-
     return NextResponse.json(
       { error: "Unable to save profile." },
       { status: 500 }
