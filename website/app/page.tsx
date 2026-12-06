@@ -129,15 +129,15 @@ export default function HomePage() {
 
       {/* HEADER */}
       <header className="sticky top-0 z-50 border-b border-rose-100 bg-white">
-        <div className="mx-auto flex h-[68px] w-full max-w-7xl items-center justify-between gap-1 px-2 min-[360px]:gap-2 min-[360px]:px-3 sm:h-[88px] sm:px-6">
+        <div className="mx-auto flex h-[60px] w-full max-w-7xl items-center justify-between gap-1 px-1.5 min-[360px]:h-[68px] min-[360px]:gap-2 min-[360px]:px-3 sm:h-[88px] sm:px-6">
 
           <Link href="/" className="flex min-w-0 flex-1 items-center gap-1.5 min-[360px]:gap-2 sm:flex-initial sm:gap-3">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-rose-600 to-pink-500 text-white sm:h-12 sm:w-12">
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl min-[360px]:h-10 min-[360px]:w-10 bg-gradient-to-br from-rose-600 to-pink-500 text-white sm:h-12 sm:w-12">
               <Heart size={27} fill="currentColor" />
             </div>
 
             <div className="min-w-0">
-              <div className="whitespace-nowrap font-serif text-[15px] font-bold leading-tight tracking-tight min-[360px]:text-[17px] sm:text-2xl">
+              <div className="whitespace-nowrap font-serif text-[13px] font-bold leading-tight tracking-tight min-[360px]:text-[17px] sm:text-2xl">
                 Prominent Hearts
               </div>
               <div className="mt-1 hidden whitespace-nowrap text-[8px] font-bold tracking-[2px] text-rose-500 min-[360px]:block sm:text-xs sm:tracking-[3px]">
@@ -149,7 +149,7 @@ export default function HomePage() {
           <div className="flex shrink-0 items-center gap-0.5 min-[360px]:gap-1 sm:gap-3">
             <Link
               href="/login"
-              className="flex min-h-10 shrink-0 items-center justify-center whitespace-nowrap rounded-full bg-rose-600 px-2.5 py-2 text-[11px] font-bold leading-none text-white transition hover:bg-rose-700 min-[360px]:px-3 min-[360px]:text-xs sm:min-h-11 sm:px-7 sm:text-sm"
+              className="flex min-h-8 shrink-0 items-center justify-center whitespace-nowrap rounded-full bg-rose-600 px-2 py-1.5 text-[10px] font-bold leading-none text-white transition hover:bg-rose-700 min-[360px]:min-h-10 min-[360px]:px-3 min-[360px]:py-2 min-[360px]:text-xs sm:min-h-11 sm:px-7 sm:text-sm"
             >
               Join free
             </Link>
@@ -159,7 +159,7 @@ export default function HomePage() {
               aria-label={menuOpen ? "Close menu" : "Open menu"}
               aria-expanded={menuOpen}
               onClick={() => setMenuOpen(!menuOpen)}
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl p-0 text-slate-800 hover:bg-rose-50"
+              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg p-0 text-slate-800 hover:bg-rose-50 min-[360px]:h-10 min-[360px]:w-10"
             >
               {menuOpen ? <X size={26} /> : <Menu size={26} />}
             </button>
