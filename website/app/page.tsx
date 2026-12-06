@@ -491,10 +491,12 @@ export default function HomePage() {
 
           <Link
             href="/login"
-            className="mt-8 inline-flex items-center gap-3 rounded-full bg-rose-600 px-8 py-4 font-bold text-white hover:bg-rose-700"
+            aria-label="Join Prominent Hearts and create your account"
+            className="mt-8 flex min-h-14 w-full max-w-md items-center justify-center gap-3 self-center rounded-full bg-rose-600 px-6 py-4 text-center font-bold text-white shadow-sm transition hover:bg-rose-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rose-600 sm:mx-auto sm:w-auto sm:px-8"
+            style={{ color: "#ffffff", WebkitTextFillColor: "#ffffff" }}
           >
-            Join Prominent Hearts
-            <ArrowRight size={19} />
+            <span>Join Prominent Hearts</span>
+            <ArrowRight size={19} aria-hidden="true" />
           </Link>
         </div>
       </section>
