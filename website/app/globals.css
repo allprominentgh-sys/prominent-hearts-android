@@ -59,3 +59,8 @@ button {
     width: min(100% - 28px, 1120px);
   }
 }
+
+
+/* Mobile viewport and fixed navigation support */
+.mobile-bottom-nav { padding-bottom: env(safe-area-inset-bottom, 0px); }
+@media (max-width: 320px) { html, body { max-width: 100%; overflow-x: hidden; } }

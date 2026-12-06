@@ -129,27 +129,27 @@ export default function HomePage() {
 
       {/* HEADER */}
       <header className="sticky top-0 z-50 border-b border-rose-100 bg-white">
-        <div className="mx-auto flex h-[76px] max-w-7xl items-center justify-between gap-2 px-3 sm:h-[88px] sm:px-6">
+        <div className="mx-auto flex h-[68px] w-full max-w-7xl items-center justify-between gap-1 px-2 min-[360px]:gap-2 min-[360px]:px-3 sm:h-[88px] sm:px-6">
 
-          <Link href="/" className="flex min-w-0 shrink items-center gap-2 sm:gap-3">
+          <Link href="/" className="flex min-w-0 flex-1 items-center gap-1.5 min-[360px]:gap-2 sm:flex-initial sm:gap-3">
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-rose-600 to-pink-500 text-white sm:h-12 sm:w-12">
               <Heart size={27} fill="currentColor" />
             </div>
 
             <div className="min-w-0">
-              <div className="whitespace-nowrap font-serif text-[18px] font-bold leading-tight tracking-tight sm:text-2xl">
+              <div className="whitespace-nowrap font-serif text-[15px] font-bold leading-tight tracking-tight min-[360px]:text-[17px] sm:text-2xl">
                 Prominent Hearts
               </div>
-              <div className="mt-1 whitespace-nowrap text-[8px] font-bold tracking-[2px] text-rose-500 sm:text-xs sm:tracking-[3px]">
+              <div className="mt-1 hidden whitespace-nowrap text-[8px] font-bold tracking-[2px] text-rose-500 min-[360px]:block sm:text-xs sm:tracking-[3px]">
                 MEET WITH PURPOSE
               </div>
             </div>
           </Link>
 
-          <div className="flex shrink-0 items-center gap-1 sm:gap-3">
+          <div className="flex shrink-0 items-center gap-0.5 min-[360px]:gap-1 sm:gap-3">
             <Link
               href="/login"
-              className="whitespace-nowrap rounded-full bg-rose-600 px-3 py-3 text-xs font-bold text-white transition hover:bg-rose-700 sm:px-7 sm:text-sm"
+              className="flex min-h-10 shrink-0 items-center justify-center whitespace-nowrap rounded-full bg-rose-600 px-2.5 py-2 text-[11px] font-bold leading-none text-white transition hover:bg-rose-700 min-[360px]:px-3 min-[360px]:text-xs sm:min-h-11 sm:px-7 sm:text-sm"
             >
               Join free
             </Link>
@@ -159,7 +159,7 @@ export default function HomePage() {
               aria-label={menuOpen ? "Close menu" : "Open menu"}
               aria-expanded={menuOpen}
               onClick={() => setMenuOpen(!menuOpen)}
-              className="shrink-0 rounded-xl p-2 text-slate-800 hover:bg-rose-50"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl p-0 text-slate-800 hover:bg-rose-50"
             >
               {menuOpen ? <X size={26} /> : <Menu size={26} />}
             </button>
@@ -250,7 +250,9 @@ export default function HomePage() {
                 justifyContent: "center",
                 gap: "12px",
                 minHeight: "62px",
-                minWidth: "260px",
+                width: "min(100%, 260px)",
+                maxWidth: "100%",
+                minWidth: 0,
                 padding: "17px 28px",
                 marginTop: "28px",
                 borderRadius: "9999px",
@@ -524,9 +526,9 @@ export default function HomePage() {
       {/* FLOATING BOTTOM NAVIGATION */}
       <nav
         aria-label="Main member navigation"
-        className="fixed bottom-0 left-0 right-0 z-[100] border-t border-rose-100 bg-white/95 shadow-[0_-5px_25px_rgba(80,20,40,0.08)] backdrop-blur-md"
+        className="mobile-bottom-nav fixed bottom-0 left-0 right-0 z-[100] border-t border-rose-100 bg-white/95 shadow-[0_-5px_25px_rgba(80,20,40,0.08)] backdrop-blur-md"
       >
-        <div className="mx-auto grid max-w-xl grid-cols-4 px-2 py-2">
+        <div className="mx-auto grid max-w-xl grid-cols-4 px-1 py-1 sm:px-2 sm:py-2">
           {navigation.map((item) => {
             const Icon = item.icon;
 
@@ -534,10 +536,10 @@ export default function HomePage() {
               <Link
                 key={item.label}
                 href={item.href}
-                className="flex flex-col items-center justify-center gap-1 rounded-xl py-2 text-slate-500 transition hover:bg-rose-50 hover:text-rose-600"
+                className="flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-xl py-1 text-slate-500 sm:min-h-14 sm:gap-1 sm:py-2 transition hover:bg-rose-50 hover:text-rose-600"
               >
-                <Icon size={24} strokeWidth={2} />
-                <span className="text-[11px] font-semibold sm:text-xs">
+                <Icon size={21} strokeWidth={2} className="sm:h-6 sm:w-6" />
+                <span className="text-[10px] font-semibold leading-tight sm:text-xs">
                   {item.label}
                 </span>
               </Link>
